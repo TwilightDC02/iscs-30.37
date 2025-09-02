@@ -1,0 +1,35 @@
+import { useState } from "react";
+import Input from "./Input";
+import Button from "./Button";
+
+export default function Form(){
+    const [formInfo, setFormInfo] = useState({
+        email: "",
+        firstName: "",
+        lastName: "",
+        phoneNumber: ""
+    });
+
+    const handleFormChange = (e) => {
+        const {name, value} = e.target;
+        setFormInfo(prevState => ({
+            ...prevState,
+            [name]: value
+        }));
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log(formInfo);
+    }
+
+    return (
+        <form onSubmit={handleSubmit} className="flex flex-col items-center gap-2">
+            <Input name="email" type="email" placeholder="example@example.com" value={formInfo.email} onChange={handleFormChange}/>
+            <Input name="firstName" type="text" placeholder="John" value={formInfo.firstName} onChange={handleFormChange}/>
+            <Input name="lastName" type="text" placeholder="Doe" value={formInfo.lastName} onChange={handleFormChange}/>
+            <Input name="phoneNumber" type="number" placeholder="09XX-XXX-XXXX" value={formInfo.phoneNumber} onChange={handleFormChange}/>
+            <Button type="Submit"/>
+        </form>
+    )
+}
