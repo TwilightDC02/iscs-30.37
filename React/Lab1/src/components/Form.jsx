@@ -26,13 +26,26 @@ export default function Form(){
         console.log(formInfo);
     }
 
+    // Resets form fields
+    const handleReset = () => {
+        setFormInfo({
+            email: "",
+            firstName: "",
+            lastName: "",
+            phoneNumber: ""
+        });
+    }
+
     return (
-        <form onSubmit={handleSubmit} className="flex flex-col items-center gap-2">
+        <form className="flex flex-col items-center gap-2">
             <Input name="email" type="email" placeholder="example@example.com" value={formInfo.email} onChange={handleFormChange}/>
             <Input name="firstName" type="text" placeholder="John" value={formInfo.firstName} onChange={handleFormChange}/>
             <Input name="lastName" type="text" placeholder="Doe" value={formInfo.lastName} onChange={handleFormChange}/>
             <Input name="phoneNumber" type="number" placeholder="09XXXXXXXXX" value={formInfo.phoneNumber} onChange={handleFormChange}/>
-            <Button type="Submit"/>
+            <div className="flex flex-row gap-2">
+                <Button type="Submit" onClick={handleSubmit}/>
+                <Button type="Reset" onClick={handleReset}/>
+            </div>
         </form>
     )
 }
