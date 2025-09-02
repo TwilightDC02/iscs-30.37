@@ -3,6 +3,7 @@ import Input from "./Input";
 import Button from "./Button";
 
 export default function Form(){
+    // Done to update the form fields and data
     const [formInfo, setFormInfo] = useState({
         email: "",
         firstName: "",
@@ -10,6 +11,7 @@ export default function Form(){
         phoneNumber: ""
     });
 
+    // Updates the formInfo state when an input field changes
     const handleFormChange = (e) => {
         const {name, value} = e.target;
         setFormInfo(prevState => ({
@@ -18,8 +20,9 @@ export default function Form(){
         }));
     }
 
+    // Handles form submission
     const handleSubmit = (e) => {
-        e.preventDefault();
+        e.preventDefault(); // Stops page from refreshing  
         console.log(formInfo);
     }
 
@@ -28,7 +31,7 @@ export default function Form(){
             <Input name="email" type="email" placeholder="example@example.com" value={formInfo.email} onChange={handleFormChange}/>
             <Input name="firstName" type="text" placeholder="John" value={formInfo.firstName} onChange={handleFormChange}/>
             <Input name="lastName" type="text" placeholder="Doe" value={formInfo.lastName} onChange={handleFormChange}/>
-            <Input name="phoneNumber" type="number" placeholder="09XX-XXX-XXXX" value={formInfo.phoneNumber} onChange={handleFormChange}/>
+            <Input name="phoneNumber" type="number" placeholder="09XXXXXXXXX" value={formInfo.phoneNumber} onChange={handleFormChange}/>
             <Button type="Submit"/>
         </form>
     )

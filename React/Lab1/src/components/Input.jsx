@@ -2,11 +2,11 @@ export default function Input({name, type, placeholder, value, onChange}){
     return (
         <input 
             className="m-2 w-80 h-10 pl-2 border" 
-            name={name}
-            type={type} 
-            placeholder={placeholder} 
-            value={value} 
-            onChange={onChange}  
+            name={name} // Identifies the input field that is being updated
+            type={type} // Specifies input type
+            placeholder={placeholder} // Better visuals
+            value={value} // Sets value of the field
+            onChange={onChange} // Event handler
         />
     )
 }
