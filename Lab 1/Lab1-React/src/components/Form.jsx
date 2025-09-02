@@ -43,8 +43,8 @@ export default function Form(){
             <Input name="lastName" type="text" placeholder="Doe" value={formInfo.lastName} onChange={handleFormChange}/>
             <Input name="phoneNumber" type="number" placeholder="09XXXXXXXXX" value={formInfo.phoneNumber} onChange={handleFormChange}/>
             <div className="flex flex-row gap-2">
-                <Button type="Submit" onClick={handleSubmit}/>
-                <Button type="Reset" onClick={handleReset}/>
+                <Button type="submit" onClick={handleSubmit}>Submit</Button>
+                <Button type="reset" onClick={handleReset}>Reset</Button>
             </div>
         </form>
     )
