@@ -37,13 +37,13 @@ export default function Form(){
     }
 
     return (
-        <form className="flex flex-col items-center gap-2">
+        <form onSubmit={handleSubmit} className="flex flex-col items-center gap-2">
             <Input name="email" type="email" placeholder="example@example.com" value={formInfo.email} onChange={handleFormChange}/>
             <Input name="firstName" type="text" placeholder="John" value={formInfo.firstName} onChange={handleFormChange}/>
             <Input name="lastName" type="text" placeholder="Doe" value={formInfo.lastName} onChange={handleFormChange}/>
-            <Input name="phoneNumber" type="number" placeholder="09XXXXXXXXX" value={formInfo.phoneNumber} onChange={handleFormChange}/>
+            <Input name="phoneNumber" type="tel" pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}" placeholder="09XX-XXXX-XXX" value={formInfo.phoneNumber} onChange={handleFormChange}/>
             <div className="flex flex-row gap-2">
-                <Button type="submit" onClick={handleSubmit}>Submit</Button>
+                <Button type="submit">Submit</Button>
                 <Button type="reset" onClick={handleReset}>Reset</Button>
             </div>
         </form>

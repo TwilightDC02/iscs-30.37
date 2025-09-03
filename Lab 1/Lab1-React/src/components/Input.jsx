@@ -1,4 +1,4 @@
-export default function Input({name, type, placeholder, value, onChange}){
+export default function Input({name, type, placeholder, value, onChange, ...rest}){
     return (
         <input 
             className="m-2 w-80 h-10 pl-2 border" 
@@ -7,6 +7,7 @@ export default function Input({name, type, placeholder, value, onChange}){
             placeholder={placeholder} // Better visuals
             value={value} // Sets value of the field
             onChange={onChange} // Event handler
+            {...rest} // Additional props  
         />
     )
 }
