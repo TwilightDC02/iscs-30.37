@@ -46,6 +46,10 @@ export default function Form(){
                 <Button type="submit">Submit</Button>
                 <Button type="reset" onClick={handleReset}>Reset</Button>
             </div>
+            <p>Email: {formInfo.email}</p>
+            <p>First Name: {formInfo.firstName}</p>
+            <p>Last Name: {formInfo.lastName}</p>
+            <p>Phone Number: {formInfo.phoneNumber}</p>
         </form>
     )
 }
