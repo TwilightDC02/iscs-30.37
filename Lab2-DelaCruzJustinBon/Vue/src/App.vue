@@ -61,10 +61,10 @@ async function handleSearch(){
             {{ definition.definition }}
           </li>
         </ul>
-        <button type="button" class="mt-2 bg-teal-500 text-white rounded px-2 py-1 disabled:bg-teal-200" @click="meaning.showSynonyms = true" :disabled="meaning.showSynonyms">Synonyms</button>
+        <button type="button" class="mt-2 bg-teal-500 text-white rounded px-2 py-1 mr-2 disabled:bg-teal-200" @click="meaning.showSynonyms = true" :disabled="meaning.showSynonyms">Synonyms</button>
         <button type="button" class="mt-2 bg-teal-500 text-white rounded px-2 py-1 disabled:bg-teal-200" @click="meaning.showAntonyms = true" :disabled="meaning.showAntonyms">Antonyms</button>
         <!-- Conditionals make it only display depending on the button click and what displays depends if synonyms/antonyms actually contain something -->
-        <div class="flex flex-row text-sm text-gray-400 gap-4:" v-if="meaning.showSynonyms">
+        <div class="flex flex-row text-sm text-gray-400" v-if="meaning.showSynonyms">
           <p>Synonyms:</p>
           <p class="ml-2" v-if="meaning.synonyms.length == 0">No synonym available</p>
           <ul class="flex flex-wrap ml-2">
