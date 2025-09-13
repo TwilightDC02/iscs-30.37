@@ -2,22 +2,25 @@
 import { ref } from 'vue'
 import axios from 'axios'
 
+// Prepare the variables to hold the data later on
 const word = ref('')
-
 const results = ref(null)
 const error = ref(null)
-
 const meanings = ref([])
 
+// Function to handle the search after clicking the search button
 async function handleSearch(){
+  // Initially set to null/empty to clear previous results
   results.value = null
   error.value = null
-
   meanings.value = []
+
+  // API call with try catch for error handling
   try {
     const response = await axios.get('https://api.dictionaryapi.dev/api/v2/entries/en/' + word.value)
     results.value = response.data[0]
 
+    // Map meanings to include boolean handlers for displaying synonyms and antonyms
     meanings.value = results.value.meanings.map(meaning => {
       return {
         partOfSpeech: meaning.partOfSpeech,
@@ -28,21 +31,16 @@ async function handleSearch(){
         showAntonyms: false
       }
     })
-
-    console.log(results.value);
-    console.log(meanings.value);
-    
-    
   } catch (err) {
     console.error(err);
-    error.value = "Word does not exist."
+    error.value = "Word does not exist"
   }
 }
 </script>
 
 <template>
-  <header class="flex flex-row align-center p-4">
-    <h1>Bon's Dictionary</h1>
+  <header class="flex flex-row align-center p-4 border-b">
+    <h1 class="text-5xl">Bon's Dictionary</h1>
   </header>
   <main class="p-8">
     <div>
@@ -54,15 +52,18 @@ async function handleSearch(){
     </div>
     <div v-if="results" class="mt-4">
       <p class="text-3xl font-bold pl-2">{{ results.word }}</p>
+      <!-- For loop to go through each "meaning" in the array since all of the relevant details are in each meaning object -->
       <div v-for="meaning in meanings" class="mb-4 p-2">
         <h3 class="font-bold text-gray-500">{{ meaning.partOfSpeech }}</h3>
         <ul class="list-disc list-inside">
+          <!-- Lists down definitions -->
           <li v-for="definition in meaning.definitions">
             {{ definition.definition }}
           </li>
         </ul>
         <button class="mt-2 bg-teal-500 text-white rounded px-2 py-1 disabled:bg-teal-200" @click="meaning.showSynonyms = true" :disabled="meaning.showSynonyms">Synonyms</button>
         <button class="mt-2 bg-teal-500 text-white rounded px-2 py-1 disabled:bg-teal-200" @click="meaning.showAntonyms = true" :disabled="meaning.showAntonyms">Antonyms</button>
+        <!-- Conditionals make it only display depending on the button click and what displays depends if synonyms/antonyms actually contain something -->
         <div class="flex flex-row text-sm text-gray-400 gap-4:" v-if="meaning.showSynonyms">
           <p>Synonyms:</p>
           <p class="ml-2" v-if="meaning.synonyms.length == 0">No synonym available</p>
@@ -86,5 +87,3 @@ async function handleSearch(){
     </div>
   </main>
 </template>
-
-
