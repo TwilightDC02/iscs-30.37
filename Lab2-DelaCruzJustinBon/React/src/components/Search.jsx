@@ -39,6 +39,7 @@ export default function Search() {
     };
   };
   
+  // Handlers of synonym/antonym display work by making a copy of the meaning arrays to successfully modify the value of the boolean flags
   const handleSynonyms = (index) => {
     const tempMeanings = meanings.map((meaning, i) => {
       if (index==i){
@@ -58,7 +59,6 @@ export default function Search() {
     });
     setMeanings(tempMeanings);
   }
-  console.log(meanings);
   
   return (
     <div>
@@ -78,6 +78,7 @@ export default function Search() {
         {results ? (
           <div className="mt-4">
             <p className="text-3xl font-bold pl-2">{results.word}</p>
+            {/* Map essentially functions as the "for loop". The "index" parts are relevant since React requires a key to be given to each children created every iteration */}
             {meanings.map((meaning,meaningIndex) => (
               <div key={meaningIndex} className="mb-4 p-2">
                 <h3 className="font-bold text-gray-500">{meaning.partOfSpeech}</h3>
@@ -86,13 +87,13 @@ export default function Search() {
                     <li key={definitionIndex}>{definition.definition}</li>
                   ))}
                 </ul>
-                <Button className="mt-2 bg-teal-500 text-white rounded px-2 py-1 disabled:bg-teal-200" type="button" onClick={() => handleSynonyms(meaningIndex)} disabled={meaning.showSynonyms}>Synonyms</Button>
+                <Button className="mt-2 bg-teal-500 text-white rounded px-2 py-1 mr-2 disabled:bg-teal-200" type="button" onClick={() => handleSynonyms(meaningIndex)} disabled={meaning.showSynonyms}>Synonyms</Button>
                 <Button className="mt-2 bg-teal-500 text-white rounded px-2 py-1 disabled:bg-teal-200" type="button" onClick={() => handleAntonyms(meaningIndex)} disabled={meaning.showAntonyms}>Antonyms</Button>
                 {meaning.showSynonyms ? (
-                  <div className="flex flex-row text-sm text-gray-400 gap-4:">
+                  <div className="flex flex-row text-sm text-gray-400">
                     <p>Synonyms:</p>
                     {meaning.synonyms.length == 0 ? (
-                      <p>No synonym available</p>
+                      <p className="ml-2">No synonym available</p>
                     ) : (
                       <ul className="flex flex-wrap ml-2">
                         {meaning.synonyms.map((synonym,i) => (
@@ -105,10 +106,10 @@ export default function Search() {
                   </div>
                 ) : null}
                 {meaning.showAntonyms ? (
-                  <div className="flex flex-row text-sm text-gray-400 gap-4:">
+                  <div className="flex flex-row text-sm text-gray-400">
                     <p>Antonyms:</p>
                     {meaning.antonyms.length == 0 ? (
-                      <p>No antonym available</p>
+                      <p className="ml-2">No antonym available</p>
                     ) : (
                       <ul className="flex flex-wrap ml-2">
                         {meaning.antonyms.map((antonym,i) => (
